@@ -5,18 +5,25 @@
 #include <fstream>
 #include "npc.h"
 
-class IFightObserver {
+class IFightObserver
+{
 public:
     virtual ~IFightObserver() = default;
-    virtual void onFight(const std::shared_ptr<NPC>& attacker, const std::shared_ptr<NPC>& defender, bool success) = 0;
+    virtual void onFight(const std::shared_ptr<NPC>& attacker, 
+                         const std::shared_ptr<NPC>& defender, 
+                         bool success) = 0;
 };
 
-class TextObserver : public IFightObserver {
+class TextObserver : public IFightObserver
+{
 public:
-    void onFight(const std::shared_ptr<NPC>& attacker, const std::shared_ptr<NPC>& defender, bool success) override;
+    void onFight(const std::shared_ptr<NPC>& attacker, 
+                 const std::shared_ptr<NPC>& defender, 
+                 bool success) override;
 };
 
-class FileObserver : public IFightObserver {
+class FileObserver : public IFightObserver
+{
 private:
     std::ofstream logfile;
 
@@ -24,5 +31,7 @@ public:
     FileObserver(const std::string& filename = "log.txt");
     ~FileObserver();
 
-    void onFight(const std::shared_ptr<NPC>& attacker, const std::shared_ptr<NPC>& defender, bool success) override;
+    void onFight(const std::shared_ptr<NPC>& attacker, 
+                 const std::shared_ptr<NPC>& defender, 
+                 bool success) override;
 };

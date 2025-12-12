@@ -3,16 +3,17 @@
 #include <memory>
 #include <string>
 #include <iostream>
-
 #include "npc.h"
 
-enum class NpcType {
+enum class NpcType
+{
     Dragon,
-    Frog, 
+    Frog,
     Knight
 };
 
-class NPCFactory {
+class NPCFactory
+{
 public:
     static std::shared_ptr<NPC> create(NpcType type, const std::string& name, int x, int y);
     static std::shared_ptr<NPC> create(std::istream& is);
